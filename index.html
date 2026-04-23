@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akkaya Restorant | Canlı Sipariş Sistemi</title>
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --panel: #ffffff;
+      --panel-2: #f8fbff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #e2e8f0;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(29, 78, 216, 0.10), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(22, 163, 74, 0.08), transparent 24%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .top-switch {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .switch-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: var(--shadow);
+      transition: 0.2s ease;
+    }
+
+    .switch-btn.active,
+    .switch-btn:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.86);
+      max-width: 760px;
+      line-height: 1.6;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .badge {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.12);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr auto;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .control-card {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .control-card input,
+    .control-card select,
+    .control-card textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .cart-button,
+    .secondary-btn,
+    .danger-btn,
+    .status-btn {
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .cart-button {
+      background: var(--text);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .secondary-btn {
+      background: #eff6ff;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .danger-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #fecaca;
+    }
+
+    .cart-button:hover,
+    .secondary-btn:hover,
+    .danger-btn:hover,
+    .status-btn:hover {
+      filter: brightness(0.98);
+    }
+
+    .kategori-alani {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .kategori-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s ease;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .kategori-btn.active,
+    .kategori-btn:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 24px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--warning);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 10px 18px rgba(245, 158, 11, 0.28);
+    }
+
+    .menu-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .menu-title {
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .menu-price {
+      font-size: 22px;
+      color: var(--primary);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      color: var(--muted);
+      line-height: 1.55;
+      min-height: 44px;
+      font-size: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .ekle-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 36px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 998;
+      display: none;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -470px;
+      width: 440px;
+      max-width: 100%;
+      height: 100vh;
+      background: #fff;
+      z-index: 999;
+      transition: right 0.28s ease;
+      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-panel.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 18px;
+      background: var(--text);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-header h2 {
+      font-size: 22px;
+    }
+
+    .cart-info {
+      margin: 14px 16px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 14px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    .cart-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-name {
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .cart-item-total {
+      color: var(--primary);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .qty-row button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .qty-row span {
+      min-width: 24px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .note-box {
+      padding: 0 16px 16px;
+    }
+
+    .note-box textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      background: #fff;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .summary-row.total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .notice {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 20px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .admin-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr auto auto;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .toolbar-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .toolbar-field input,
+    .toolbar-field select {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: transparent;
+    }
+
+    .orders-wrap {
+      padding: 16px;
+    }
+
+    .orders-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .orders-head h2 {
+      font-size: 24px;
+    }
+
+    .orders-head p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .orders-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-id {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .order-meta {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status-badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .status-new { background: #dbeafe; color: #1d4ed8; }
+    .status-preparing { background: #fef3c7; color: #b45309; }
+    .status-ready { background: #dcfce7; color: #15803d; }
+    .status-delivered { background: #e2e8f0; color: #334155; }
+
+    .order-items {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .order-item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 14px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .order-item-line:last-child {
+      border-bottom: none;
+    }
+
+    .order-note {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .status-btn {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .empty-orders {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 1001;
+      font-size: 14px;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-3,
+      .admin-toolbar,
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: 16px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .grid-3,
+      .admin-toolbar,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-card img {
+        height: 185px;
+      }
+
+      .cart-panel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-switch">
+      <button class="switch-btn active" onclick="switchScreen('customer', this)">Müşteri Ekranı</button>
+      <button class="switch-btn" onclick="switchScreen('admin', this)">Admin Paneli</button>
+    </div>
+
+    <section id="customerScreen" class="screen active">
+      <section class="hero">
+        <div class="hero-content">
+          <div>
+            <h1>Akkaya Restorant</h1>
+            <p>Canlı sipariş sistemi. Müşteri sipariş verdiğinde admin panelinde anlık görünür.</p>
+            <div class="hero-badges">
+              <div class="badge">Firebase Canlı Sipariş</div>
+              <div class="badge">Çoklu Cihaz</div>
+              <div class="badge">Telefon & PC Uyumlu</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-3">
+        <div class="card control-card">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Yemek veya ürün ara..." onkeyup="renderMenu()" />
+        </div>
+
+        <div class="card control-card">
+          <span>🪑</span>
+          <select id="tableSelect" onchange="updateCart()">
+            <option value="">Masa seçiniz</option>
+            <option value="Masa 1">Masa 1</option>
+            <option value="Masa 2">Masa 2</option>
+            <option value="Masa 3">Masa 3</option>
+            <option value="Masa 4">Masa 4</option>
+            <option value="Masa 5">Masa 5</option>
+            <option value="Masa 6">Masa 6</option>
+            <option value="Masa 7">Masa 7</option>
+            <option value="Masa 8">Masa 8</option>
+            <option value="Paket Sipariş">Paket Sipariş</option>
+          </select>
+        </div>
+
+        <button class="cart-button" onclick="openCart()">Sepetim (<span id="cartCount">0</span>)</button>
+      </div>
+
+      <div class="kategori-alani">
+        <button class="kategori-btn active" onclick="setCategory('tum', this)">Tümü</button>
+        <button class="kategori-btn" onclick="setCategory('corba', this)">Çorbalar</button>
+        <button class="kategori-btn" onclick="setCategory('ana-yemek', this)">Ana Yemekler</button>
+        <button class="kategori-btn" onclick="setCategory('izgara', this)">Izgaralar</button>
+        <button class="kategori-btn" onclick="setCategory('tatli', this)">Tatlılar</button>
+        <button class="kategori-btn" onclick="setCategory('icecek', this)">İçecekler</button>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Menü</h2>
+          <p>Ürünleri seçin, sepete ekleyin ve canlı sipariş oluşturun.</p>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="menu-grid"></div>
+      <div class="notice">Bu sürüm Firestore üzerinden anlık sipariş takibi için hazırlanmıştır.</div>
+    </section>
+
+    <section id="adminScreen" class="screen">
+      <section class="hero">
+        <div class="hero-content">
+          <div>
+            <h1>Admin Paneli</h1>
+            <p>Gelen siparişleri anlık izleyin, mutfakta hazırlık durumlarını değiştirin ve teslim edilenleri yönetin.</p>
+            <div class="hero-badges">
+              <div class="badge">Canlı Takip</div>
+              <div class="badge">Durum Güncelleme</div>
+              <div class="badge">Sipariş Yönetimi</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="admin-grid">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-label">Toplam Sipariş</div>
+            <div class="stat-value" id="statTotalOrders">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Yeni Sipariş</div>
+            <div class="stat-value" id="statNewOrders">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Hazırlananlar</div>
+            <div class="stat-value" id="statPreparingOrders">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Toplam Ciro</div>
+            <div class="stat-value" id="statRevenue">0 TL</div>
+          </div>
+        </div>
+
+        <div class="card admin-toolbar">
+          <div class="toolbar-field">
+            <span>🔍</span>
+            <input type="text" id="adminSearch" placeholder="Sipariş, masa veya ürün ara..." onkeyup="renderOrders()" />
+          </div>
+          <div class="toolbar-field">
+            <span>📌</span>
+            <select id="statusFilter" onchange="renderOrders()">
+              <option value="tum">Tüm Durumlar</option>
+              <option value="Yeni">Yeni</option>
+              <option value="Hazırlanıyor">Hazırlanıyor</option>
+              <option value="Hazır">Hazır</option>
+              <option value="Teslim Edildi">Teslim Edildi</option>
+            </select>
+          </div>
+          <button class="secondary-btn" onclick="addDemoOrders()">Demo Sipariş Ekle</button>
+          <button class="danger-btn" onclick="deleteAllOrders()">Tüm Siparişleri Sil</button>
+        </div>
+
+        <div class="card orders-wrap">
+          <div class="orders-head">
+            <div>
+              <h2>Siparişler</h2>
+              <p>Canlı veritabanındaki siparişler burada görünür.</p>
+            </div>
+          </div>
+          <div id="ordersList" class="orders-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Sepetiniz</h2>
+      <button class="secondary-btn" onclick="closeCart()">Kapat</button>
+    </div>
+
+    <div class="cart-info" id="cartInfo">Masa: seçilmedi</div>
+
+    <div id="cartItems" class="cart-items">
+      <p class="cart-empty">Sepetiniz şu anda boş.</p>
+    </div>
+
+    <div class="note-box">
+      <textarea id="orderNote" placeholder="Sipariş notu ekleyin... ör: soğansız, acısız, ekstra pişmiş"></textarea>
+    </div>
+
+    <div class="cart-footer">
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Ürün Adedi</span>
+          <span id="summaryQty">0</span>
+        </div>
+        <div class="summary-row">
+          <span>Ara Toplam</span>
+          <span id="summarySubtotal">0 TL</span>
+        </div>
+        <div class="summary-row total">
+          <span>Genel Toplam</span>
+          <span id="summaryTotal">0 TL</span>
+        </div>
+      </div>
+
+      <button class="order-btn" onclick="placeOrder()">Siparişi Oluştur</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  updateDoc,
+  doc,
+  deleteDoc,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBQb3yeaE1FKGoPbRgiFxEGPROk04PEvs0",
+  authDomain: "akkaya-restorant.firebaseapp.com",
+  projectId: "akkaya-restorant",
+  storageBucket: "akkaya-restorant.firebasestorage.app",
+  messagingSenderId: "189110109412",
+  appId: "1:189110109412:web:0e06d452259b2a32b858f1",
+  measurementId: "G-BWBQ9H4KV4"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ordersCollection = collection(db, "orders");
+
+const products = [
+
+
+
+      { id: 1, ad: "Mercimek Çorbası", kategori: "corba", fiyat: 90, kalori: "180 kcal", sure: "10 dk", populer: false, aciklama: "Günlük taze hazırlanan klasik mercimek çorbası.", resim: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80" },
+      { id: 2, ad: "Ezogelin Çorbası", kategori: "corba", fiyat: 95, kalori: "190 kcal", sure: "10 dk", populer: false, aciklama: "Baharat dengesi yüksek, limonla servis edilen ezogelin.", resim: "https://images.unsplash.com/photo-1608500218808-3359737a2d86?auto=format&fit=crop&w=1200&q=80" },
+      { id: 3, ad: "Kuru Fasulye", kategori: "ana-yemek", fiyat: 180, kalori: "470 kcal", sure: "15 dk", populer: true, aciklama: "Pilav ve turşu ile sunulan ev usulü kuru fasulye.", resim: "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=1200&q=80" },
+      { id: 4, ad: "Etli Pilav", kategori: "ana-yemek", fiyat: 210, kalori: "560 kcal", sure: "18 dk", populer: false, aciklama: "Yumuşak et parçaları ile hazırlanmış tereyağlı pilav.", resim: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1200&q=80" },
+      { id: 5, ad: "Tavuklu Makarna", kategori: "ana-yemek", fiyat: 190, kalori: "590 kcal", sure: "14 dk", populer: false, aciklama: "Kremalı sos, tavuk parçaları ve parmesan ile servis edilir.", resim: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1200&q=80" },
+      { id: 6, ad: "Cheeseburger Menü", kategori: "ana-yemek", fiyat: 240, kalori: "760 kcal", sure: "16 dk", populer: true, aciklama: "Patates ve içecek ile birlikte servis edilen burger menü.", resim: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" },
+      { id: 7, ad: "Lahmacun", kategori: "ana-yemek", fiyat: 80, kalori: "260 kcal", sure: "8 dk", populer: false, aciklama: "İnce hamur, bol kıyma harcı ve limon ile servis edilir.", resim: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=1200&q=80" },
+      { id: 8, ad: "Izgara Köfte", kategori: "izgara", fiyat: 250, kalori: "620 kcal", sure: "20 dk", populer: true, aciklama: "Özel baharatlarla hazırlanmış, közlenmiş sebzeli ızgara köfte.", resim: "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=1200&q=80" },
+      { id: 9, ad: "Adana Kebap", kategori: "izgara", fiyat: 290, kalori: "710 kcal", sure: "22 dk", populer: true, aciklama: "Acılı, taş fırın lavaşı ve garnitür ile servis edilir.", resim: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80" },
+      { id: 10, ad: "Tavuk Şiş", kategori: "izgara", fiyat: 230, kalori: "540 kcal", sure: "18 dk", populer: false, aciklama: "Marine edilmiş tavuk parçaları, pilav ve salata eşliğinde.", resim: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=1200&q=80" },
+      { id: 11, ad: "Künefe", kategori: "tatli", fiyat: 140, kalori: "430 kcal", sure: "12 dk", populer: true, aciklama: "Sıcak servis edilen, bol peynirli ve şerbetli künefe.", resim: "https://images.unsplash.com/photo-1631452180539-96aca7d48617?auto=format&fit=crop&w=1200&q=80" },
+      { id: 12, ad: "Sütlaç", kategori: "tatli", fiyat: 95, kalori: "220 kcal", sure: "8 dk", populer: false, aciklama: "Fırınlanmış üzeri kızarmış geleneksel sütlaç.", resim: "https://images.unsplash.com/photo-1625944525533-473f1b3d54b0?auto=format&fit=crop&w=1200&q=80" },
+      { id: 13, ad: "Baklava", kategori: "tatli", fiyat: 150, kalori: "390 kcal", sure: "6 dk", populer: false, aciklama: "Antep fıstıklı, ince katmanlı çıtır baklava.", resim: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1200&q=80" },
+      { id: 14, ad: "Ayran", kategori: "icecek", fiyat: 35, kalori: "70 kcal", sure: "2 dk", populer: false, aciklama: "Soğuk servis edilen geleneksel ayran.", resim: "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=1200&q=80" },
+      { id: 15, ad: "Kola", kategori: "icecek", fiyat: 45, kalori: "150 kcal", sure: "2 dk", populer: false, aciklama: "330 ml soğuk içecek.", resim: "https://images.unsplash.com/photo-1629203432180-71e9b8df3f26?auto=format&fit=crop&w=1200&q=80" },
+      { id: 16, ad: "Limonata", kategori: "icecek", fiyat: 55, kalori: "110 kcal", sure: "3 dk", populer: true, aciklama: "Taze sıkım limon ve nane ile hazırlanır.", resim: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=80" },
+      { id: 17, ad: "Türk Kahvesi", kategori: "icecek", fiyat: 60, kalori: "15 kcal", sure: "5 dk", populer: false, aciklama: "Bol köpüklü, geleneksel Türk kahvesi.", resim: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" }
+    ];
+
+    let activeCategory = "tum";
+    let cart = [];
+    let liveOrders = [];
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    window.switchScreen = function(screen, btn) {
+      document.querySelectorAll(".screen").forEach(item => item.classList.remove("active"));
+      document.querySelectorAll(".switch-btn").forEach(item => item.classList.remove("active"));
+      document.getElementById(screen === "customer" ? "customerScreen" : "adminScreen").classList.add("active");
+      if (btn) btn.classList.add("active");
+      if (screen === "admin") renderOrders();
+    };
+
+    window.setCategory = function(category, btn) {
+      activeCategory = category;
+      document.querySelectorAll(".kategori-btn").forEach(item => item.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderMenu();
+    };
+
+    window.renderMenu = function() {
+      const grid = document.getElementById("menuGrid");
+      const queryText = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      const filtered = products.filter(product => {
+        const categoryMatch = activeCategory === "tum" || product.kategori === activeCategory;
+        const searchMatch =
+          product.ad.toLowerCase().includes(queryText) ||
+          product.aciklama.toLowerCase().includes(queryText);
+        return categoryMatch && searchMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card empty-state">Aradığınız kritere uygun ürün bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="card menu-card">
+          ${product.populer ? '<div class="popular-tag">Popüler</div>' : ''}
+          <img src="${product.resim}" alt="${product.ad}">
+          <div class="menu-content">
+            <div class="menu-top">
+              <div class="menu-title">${product.ad}</div>
+              <div class="menu-price">${product.fiyat} TL</div>
+            </div>
+            <div class="menu-desc">${product.aciklama}</div>
+            <div class="meta-row">
+              <div class="chip">${product.kalori}</div>
+              <div class="chip">Hazırlık: ${product.sure}</div>
+            </div>
+            <button class="ekle-btn" onclick="addToCart(${product.id})">Sepete Ekle</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    window.addToCart = function(productId) {
+      const product = products.find(item => item.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.adet += 1;
+      } else {
+        cart.push({ id: product.id, ad: product.ad, fiyat: product.fiyat, adet: 1 });
+      }
+
+      updateCart();
+      showToast(product.ad + " sepete eklendi");
+    };
+
+    window.increaseQty = function(productId) {
+      const item = cart.find(x => x.id === productId);
+      if (!item) return;
+      item.adet += 1;
+      updateCart();
+    };
+
+    window.decreaseQty = function(productId) {
+      const item = cart.find(x => x.id === productId);
+      if (!item) return;
+      item.adet -= 1;
+      if (item.adet <= 0) cart = cart.filter(x => x.id !== productId);
+      updateCart();
+    };
+
+    window.removeFromCart = function(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCart();
+    };
+
+    window.openCart = function() {
+      document.getElementById("cartPanel").classList.add("open");
+      document.getElementById("overlay").classList.add("show");
+      updateCart();
+    };
+
+    window.closeCart = function() {
+      document.getElementById("cartPanel").classList.remove("open");
+      document.getElementById("overlay").classList.remove("show");
+    };
+
+    window.updateCart = function() {
+      const cartItems = document.getElementById("cartItems");
+      const cartCount = document.getElementById("cartCount");
+      const summaryQty = document.getElementById("summaryQty");
+      const summarySubtotal = document.getElementById("summarySubtotal");
+      const summaryTotal = document.getElementById("summaryTotal");
+      const tableValue = document.getElementById("tableSelect").value || "seçilmedi";
+      const cartInfo = document.getElementById("cartInfo");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.adet, 0);
+      const total = cart.reduce((sum, item) => sum + (item.fiyat * item.adet), 0);
+
+      cartCount.textContent = totalQty;
+      summaryQty.textContent = totalQty;
+      summarySubtotal.textContent = total + " TL";
+      summaryTotal.textContent = total + " TL";
+      cartInfo.textContent = "Masa: " + tableValue;
+
+      if (!cart.length) {
+        cartItems.innerHTML = '<p class="cart-empty">Sepetiniz şu anda boş.</p>';
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-name">${item.ad}</div>
+              <div class="qty-row">
+                <button onclick="decreaseQty(${item.id})">-</button>
+                <span>${item.adet}</span>
+                <button onclick="increaseQty(${item.id})">+</button>
+              </div>
+            </div>
+            <div class="cart-item-total">${item.fiyat * item.adet} TL</div>
+          </div>
+          <button class="danger-btn" onclick="removeFromCart(${item.id})">Ürünü Sil</button>
+        </div>
+      `).join("");
+    };
+
+    window.placeOrder = async function() {
+      const masa = document.getElementById("tableSelect").value;
+      const note = document.getElementById("orderNote").value.trim();
+
+      if (!masa) {
+        showToast("Lütfen önce masa seçiniz");
+        return;
+      }
+
+      if (!cart.length) {
+        showToast("Sepetiniz boş");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + (item.fiyat * item.adet), 0);
+
+      const payload = {
+        orderNo: "SIP-" + Date.now().toString().slice(-6),
+        masa,
+        not: note,
+        durum: "Yeni",
+        tarihText: new Date().toLocaleString("tr-TR"),
+        createdAt: serverTimestamp(),
+        toplam: total,
+        urunler: cart.map(item => ({ ...item }))
+      };
+
+      await addDoc(ordersCollection, payload);
+
+      cart = [];
+      document.getElementById("orderNote").value = "";
+      updateCart();
+      closeCart();
+      showToast("Sipariş oluşturuldu");
+    };
+
+    function getStatusClass(status) {
+      if (status === "Yeni") return "status-new";
+      if (status === "Hazırlanıyor") return "status-preparing";
+      if (status === "Hazır") return "status-ready";
+      return "status-delivered";
+    }
+
+    window.updateOrderStatus = async function(docId, newStatus) {
+      await updateDoc(doc(db, "orders", docId), { durum: newStatus });
+      showToast("Sipariş durumu güncellendi");
+    };
+
+    window.deleteOrder = async function(docId) {
+      await deleteDoc(doc(db, "orders", docId));
+      showToast("Sipariş silindi");
+    };
+
+    window.deleteAllOrders = async function() {
+      const snapshot = await getDocs(ordersCollection);
+      const deletions = snapshot.docs.map(item => deleteDoc(doc(db, "orders", item.id)));
+      await Promise.all(deletions);
+      showToast("Tüm siparişler silindi");
+    };
+
+    window.addDemoOrders = async function() {
+      const demos = [
+        {
+          orderNo: "SIP-" + Date.now().toString().slice(-6),
+          masa: "Masa 3",
+          not: "Soğansız olsun.",
+          durum: "Yeni",
+          tarihText: new Date().toLocaleString("tr-TR"),
+          createdAt: serverTimestamp(),
+          toplam: 390,
+          urunler: [
+            { id: 8, ad: "Izgara Köfte", fiyat: 250, adet: 1 },
+            { id: 14, ad: "Ayran", fiyat: 35, adet: 2 },
+            { id: 11, ad: "Künefe", fiyat: 70, adet: 1 }
+          ]
+        },
+        {
+          orderNo: "SIP-" + Date.now().toString().slice(-5),
+          masa: "Masa 1",
+          not: "",
+          durum: "Hazırlanıyor",
+          tarihText: new Date().toLocaleString("tr-TR"),
+          createdAt: serverTimestamp(),
+          toplam: 325,
+          urunler: [
+            { id: 9, ad: "Adana Kebap", fiyat: 290, adet: 1 },
+            { id: 14, ad: "Ayran", fiyat: 35, adet: 1 }
+          ]
+        }
+      ];
+
+      for (const item of demos) {
+        await addDoc(ordersCollection, item);
+      }
+
+      showToast("Demo siparişler eklendi");
+    };
+
+    window.renderOrders = function() {
+      const list = document.getElementById("ordersList");
+      const search = document.getElementById("adminSearch").value.toLowerCase().trim();
+      const status = document.getElementById("statusFilter").value;
+
+      const filtered = liveOrders.filter(order => {
+        const searchText = [
+          order.orderNo,
+          order.masa,
+          order.not || "",
+          order.durum,
+          ...(order.urunler || []).map(item => item.ad)
+        ].join(" ").toLowerCase();
+
+        const searchMatch = searchText.includes(search);
+        const statusMatch = status === "tum" || order.durum === status;
+        return searchMatch && statusMatch;
+      });
+
+      const totalOrders = liveOrders.length;
+      const newOrders = liveOrders.filter(order => order.durum === "Yeni").length;
+      const preparingOrders = liveOrders.filter(order => order.durum === "Hazırlanıyor").length;
+      const revenue = liveOrders.reduce((sum, order) => sum + Number(order.toplam || 0), 0);
+
+      document.getElementById("statTotalOrders").textContent = totalOrders;
+      document.getElementById("statNewOrders").textContent = newOrders;
+      document.getElementById("statPreparingOrders").textContent = preparingOrders;
+      document.getElementById("statRevenue").textContent = revenue + " TL";
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty-orders">Henüz görüntülenecek sipariş yok.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(order => `
+        <div class="order-card">
+          <div class="order-top">
+            <div>
+              <div class="order-id">${order.orderNo}</div>
+              <div class="order-meta">
+                Masa: ${order.masa}<br>
+                Saat: ${order.tarihText || "-"}<br>
+                Toplam: ${order.toplam} TL
+              </div>
+            </div>
+            <div class="status-badge ${getStatusClass(order.durum)}">${order.durum}</div>
+          </div>
+
+          <div class="order-items">
+            ${(order.urunler || []).map(item => `
+              <div class="order-item-line">
+                <span>${item.ad} x${item.adet}</span>
+                <strong>${item.fiyat * item.adet} TL</strong>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="order-note"><strong>Not:</strong> ${order.not ? order.not : "Sipariş notu yok."}</div>
+
+          <div class="order-actions">
+            <button class="status-btn" onclick="updateOrderStatus('${order.id}', 'Yeni')">Yeni</button>
+            <button class="status-btn" onclick="updateOrderStatus('${order.id}', 'Hazırlanıyor')">Hazırlanıyor</button>
+            <button class="status-btn" onclick="updateOrderStatus('${order.id}', 'Hazır')">Hazır</button>
+            <button class="status-btn" onclick="updateOrderStatus('${order.id}', 'Teslim Edildi')">Teslim Edildi</button>
+            <button class="danger-btn" onclick="deleteOrder('${order.id}')">Sil</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    const q = query(ordersCollection, orderBy("createdAt", "desc"));
+
+    onSnapshot(q, (snapshot) => {
+      liveOrders = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+      renderOrders();
+    });
+
+    renderMenu();
+    updateCart();
+
+    window.addEventListener("error", (event) => {
+      console.error(event.error || event.message);
+    });
+  </script>
+</body>
+</html>
